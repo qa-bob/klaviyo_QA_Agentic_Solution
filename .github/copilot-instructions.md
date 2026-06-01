@@ -42,6 +42,7 @@ test('pricing page loads @smoke', async ({ pricingPage }) => {
 | `pricingPage` | `PricingPage` | Pricing page |
 | `navbar` | `NavbarComponent` | Shared navbar component |
 | `cookieBanner` | `CookieBannerComponent` | Cookie consent banner |
+| `footer` | `FooterComponent` | Footer link discovery and section assertions |
 
 ---
 

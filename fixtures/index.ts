@@ -5,6 +5,7 @@ import { SignupPage } from '../pages/SignupPage';
 import { PricingPage } from '../pages/PricingPage';
 import { NavbarComponent } from '../components/NavbarComponent';
 import { CookieBannerComponent } from '../components/CookieBannerComponent';
+import { FooterComponent } from '../components/FooterComponent';
 
 /**
  * Extended Playwright fixtures providing pre-built page objects and components.
@@ -17,6 +18,7 @@ type KlaviyoFixtures = {
   pricingPage: PricingPage;
   navbar: NavbarComponent;
   cookieBanner: CookieBannerComponent;
+  footer: FooterComponent;
 };
 
 export const test = base.extend<KlaviyoFixtures>({
@@ -42,6 +44,10 @@ export const test = base.extend<KlaviyoFixtures>({
 
   cookieBanner: async ({ page }, use) => {
     await use(new CookieBannerComponent(page));
+  },
+
+  footer: async ({ page }, use) => {
+    await use(new FooterComponent(page));
   },
 });
 

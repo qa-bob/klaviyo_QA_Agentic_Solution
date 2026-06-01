@@ -72,4 +72,15 @@ export const PATHS = {
   ABOUT: '/about-us',
   CAREERS: '/careers',
   INTEGRATIONS: '/integrations',
+  // Footer paths
+  PRESS: '/press',
+  PARTNERS: '/partners',
+  DEVELOPERS: '/developers',
+  PRIVACY_POLICY: '/legal/privacy-policy',
+  TERMS_OF_SERVICE: '/legal/terms-of-service',
+  COOKIE_POLICY: '/legal/cookie-notice',
+  PLATFORM: '/platform',
+  EMAIL_MARKETING: '/products/email-marketing',
+  SMS_MARKETING: '/products/sms-marketing',
+  CDP: '/products/customer-data-platform',
 } as const;

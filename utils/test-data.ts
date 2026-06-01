@@ -64,12 +64,12 @@ export const INVALID_PASSWORDS = [
 export const PATHS = {
   HOME: '/',
   PRICING: '/pricing',
-  SIGNUP: '/signup',
+  SIGNUP: '/sign-up',
   LOGIN: '/login',
   FEATURES: '/features',
   CUSTOMERS: '/case-studies',
   BLOG: '/blog',
-  ABOUT: '/about-us',
+  ABOUT: '/about',
   CAREERS: '/careers',
   INTEGRATIONS: '/integrations',
   // Footer paths

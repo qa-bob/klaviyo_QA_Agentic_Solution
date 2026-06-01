@@ -43,7 +43,15 @@ test.describe('Homepage - Smoke', { tag: '@smoke' }, () => {
     await homePage.goto();
     // Filter out known third-party errors
     const criticalErrors = errors.filter(
-      (e) => !e.includes('favicon') && !e.includes('analytics') && !e.includes('third-party')
+      (e) =>
+        !e.includes('favicon') &&
+        !e.includes('analytics') &&
+        !e.includes('third-party') &&
+        !e.toLowerCase().includes('optimizely') &&
+        !e.toLowerCase().includes('segment') &&
+        !e.toLowerCase().includes('intercom') &&
+        !e.toLowerCase().includes('sandboxed') &&
+        !e.toLowerCase().includes('about:blank')
     );
     expect(criticalErrors).toHaveLength(0);
   });

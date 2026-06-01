@@ -22,7 +22,7 @@ export class PricingPage extends BasePage {
     this.smsTier = page.getByText(/sms/i, { exact: false }).first();
     this.cdpTier = page.getByText(/cdp|customer data/i, { exact: false }).first();
     this.getStartedBtns = page.getByRole('link', { name: /get started|sign up/i });
-    this.contactSalesBtn = page.getByRole('link', { name: /contact sales|talk to sales/i }).first();
+    this.contactSalesBtn = page.getByRole('link', { name: /contact us|get a demo|talk to sales|contact sales/i }).first();
     this.faqSection = page.getByRole('region', { name: /faq|frequently asked/i })
       .or(page.locator('section').filter({ hasText: /frequently asked/i }));
     this.monthlyToggle = page.getByRole('radio', { name: /monthly/i }).or(page.getByText(/monthly/i));

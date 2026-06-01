@@ -20,18 +20,18 @@ export class SignupPage extends BasePage {
   constructor(page: Page) {
     super(page);
     this.signupForm = page.getByRole('form').or(page.locator('form')).first();
-    this.emailInput = page.getByLabel(/email/i).or(page.getByPlaceholder(/email/i)).first();
-    this.passwordInput = page.getByLabel(/password/i).first();
-    this.companyInput = page.getByLabel(/company|business/i).or(page.getByPlaceholder(/company|business/i)).first();
+    this.emailInput = page.locator('input[type="email"]').or(page.locator('[name="email"]')).first();
+    this.passwordInput = page.getByPlaceholder(/password/i).first();
+    this.companyInput = page.getByPlaceholder(/company/i).first();
     this.firstNameInput = page.getByLabel(/first name/i).first();
     this.lastNameInput = page.getByLabel(/last name/i).first();
-    this.submitBtn = page.getByRole('button', { name: /sign up|get started|create account|submit/i }).first();
+    this.submitBtn = page.getByRole('button', { name: /sign up|get started|create account|submit|continue/i }).first();
     this.errorMessage = page.getByRole('alert').or(page.locator('[data-testid="error-message"]'));
     this.termsCheckbox = page.getByRole('checkbox', { name: /terms|privacy/i });
   }
 
   async goto() {
-    await super.goto('/signup');
+    await super.goto('/sign-up');
     await this.page.waitForLoadState('domcontentloaded');
   }
 

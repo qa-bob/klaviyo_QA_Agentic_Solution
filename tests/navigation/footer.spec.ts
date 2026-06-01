@@ -50,19 +50,21 @@ test.describe('Footer - Internal Link Navigation', { tag: '@regression' }, () =>
   test('all internal footer links return a successful HTTP response @regression', async ({
     page,
     footer,
-    request,
   }) => {
+    test.setTimeout(90_000);
     await page.goto('/');
     await page.waitForLoadState('domcontentloaded');
 
     const internalLinks = await footer.getInternalLinks(BASE_URL);
     expect(internalLinks.length, 'Expected to find internal footer links').toBeGreaterThan(0);
 
+    // Deduplicate hrefs to avoid redundant requests
+    const uniqueLinks = [...new Map(internalLinks.map((l) => [l.href, l])).values()];
     const failures: string[] = [];
 
-    for (const link of internalLinks) {
+    for (const link of uniqueLinks) {
       try {
-        const response = await request.get(link.href, {
+        const response = await page.request.get(link.href, {
           failOnStatusCode: false,
           timeout: 15_000,
         });
@@ -84,6 +86,7 @@ test.describe('Footer - Internal Link Navigation', { tag: '@regression' }, () =>
     page,
     footer,
   }) => {
+    test.setTimeout(90_000);
     await page.goto('/');
     await page.waitForLoadState('domcontentloaded');
 

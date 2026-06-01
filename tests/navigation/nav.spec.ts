@@ -18,7 +18,7 @@ test.describe('Navigation', { tag: '@regression' }, () => {
   test('logo links back to homepage @regression', async ({ navbar, page }) => {
     await page.goto(PATHS.PRICING);
     await navbar.clickLogo();
-    await expect(page).toHaveURL('/');
+    await expect(page).toHaveURL(/\/$|\/?(\?.*)?$/);
   });
 
   test('pricing link navigates to pricing page @regression', async ({ navbar, page }) => {

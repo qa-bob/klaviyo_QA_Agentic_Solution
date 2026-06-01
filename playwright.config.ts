@@ -36,6 +36,7 @@ export default defineConfig({
     locale: 'en-US',
     timezoneId: 'America/New_York',
     viewport: { width: 1280, height: 720 },
+    ignoreHTTPSErrors: true,
     extraHTTPHeaders: {
       'Accept-Language': 'en-US,en;q=0.9',
     },

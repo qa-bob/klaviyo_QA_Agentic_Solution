@@ -19,7 +19,7 @@ test.describe('Signup Page - Form Validation', { tag: '@regression' }, () => {
   });
 
   test('signup page has correct URL @regression', async ({ page }) => {
-    await expect(page).toHaveURL(/signup/);
+    await expect(page).toHaveURL(/sign-up/);
   });
 
   test('email field is present and accepts input @regression', async ({ signupPage }) => {

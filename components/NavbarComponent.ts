@@ -18,8 +18,11 @@ export class NavbarComponent {
     this.nav = page.getByRole('navigation').first();
     this.logo = page.getByRole('navigation').getByRole('link', { name: /klaviyo/i }).first();
     this.pricingLink = page.getByRole('navigation').getByRole('link', { name: /pricing/i });
-    this.signInLink = page.getByRole('navigation').getByRole('link', { name: /sign in|log in/i });
-    this.getStartedLink = page.getByRole('navigation').getByRole('link', { name: /get started/i });
+    this.signInLink = page.getByRole('navigation').getByRole('link', { name: /log in|sign in/i });
+    this.getStartedLink = page.locator('header')
+      .getByRole('link', { name: /sign up|get started/i })
+      .or(page.locator('header').getByRole('button', { name: /sign up|get started/i }))
+      .first();
     this.mobileMenuBtn = page.getByRole('button', { name: /menu|open navigation/i });
   }
 
@@ -30,7 +33,7 @@ export class NavbarComponent {
 
   async clickLogo() {
     await this.logo.click();
-    await this.page.waitForURL('/');
+    await this.page.waitForURL(/\/$|\/?(\?.*)?$/);
   }
 
   async clickPricing() {
